@@ -12,34 +12,35 @@ export function PromoBanner() {
 
   const showBanner = getSetting("bannerShow") === "true";
   const marqueeText = getSetting("bannerText") || "Logowanie odzieży na miejscu • Twoje logo • Krótki czas realizacji";
+  const bannerLink = getSetting("bannerLink");
   
   if (!showBanner) return null;
+
+  const BannerContent = () => (
+    <div className="flex whitespace-nowrap">
+      <div className="flex animate-marquee-infinite">
+        {[...Array(8)].map((_, i) => (
+          <span key={i} className="mx-8">{marqueeText}</span>
+        ))}
+      </div>
+      <div className="flex animate-marquee-infinite" aria-hidden="true">
+        {[...Array(8)].map((_, i) => (
+          <span key={i} className="mx-8">{marqueeText}</span>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div className="bg-primary text-black border-b border-primary-foreground/10 overflow-hidden">
       <div className="relative py-2">
-        <div className="flex whitespace-nowrap">
-          <div className="flex animate-marquee-infinite">
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-          </div>
-          <div className="flex animate-marquee-infinite" aria-hidden="true">
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-            <span className="mx-8">{marqueeText}</span>
-          </div>
-        </div>
+        {bannerLink ? (
+          <a href={bannerLink} className="block hover:opacity-80 transition-opacity">
+            <BannerContent />
+          </a>
+        ) : (
+          <BannerContent />
+        )}
       </div>
       <style>{`
         @keyframes marquee-infinite {
