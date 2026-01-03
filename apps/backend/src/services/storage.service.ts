@@ -315,7 +315,7 @@ export class MemStorage implements IStorage {
   }
 
   async setSetting(key: string, value: string): Promise<Settings> {
-    const existing = await this.getSetting(key);
+    const existing = Array.from(this.settings.values()).find((s) => s.key === key);
     if (existing) {
       existing.value = value;
       this.settings.set(existing.id, existing);
@@ -335,7 +335,7 @@ export class MemStorage implements IStorage {
   private seedSettings() {
     // Seed default settings
     const defaultSettings = [
-      { key: 'siteName', value: 'Sklep BHP Perfekt' },
+      { key: 'siteName', value: 'BHP PERFEKT' },
       { key: 'bannerShow', value: 'true' },
       { key: 'bannerText', value: 'Promocja! -20% na całą odzież roboczą!' },
       { key: 'bannerLink', value: '/products' },

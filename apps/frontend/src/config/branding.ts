@@ -1,11 +1,11 @@
 
 export const BRANDING = {
-  siteName: "Sklep BHP",
-  siteNameAccent: "Perfect",
+  siteName: "BHP",
+  siteNameAccent: "PERFEKT",
   colors: {
-    primary: "#ffd000", // Yellow for "Perfect"
+    primary: "#ffd000", // Yellow for "PERFEKT"
     primaryForeground: "#0b0b0b", // Black
-    siteName: "#ffffff", // White for "Sklep BHP"
+    siteName: "#ffffff", // White for "BHP"
     black: "#000000",
     white: "#ffffff",
   }
