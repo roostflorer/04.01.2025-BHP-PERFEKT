@@ -337,7 +337,7 @@ export class MemStorage implements IStorage {
     const defaultSettings = [
       { key: 'siteName', value: 'BHP PERFEKT' },
       { key: 'bannerShow', value: 'true' },
-      { key: 'bannerText', value: 'Promocja! -20% na całą odzież roboczą!' },
+      { key: 'bannerText', value: 'Logowanie odzieży na miejscu • Twoje logo • Krótki czas realizacji' },
       { key: 'bannerLink', value: '/products' },
     ];
 
